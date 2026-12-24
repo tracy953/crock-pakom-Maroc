@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crock'Pakom – Commander</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-cream: #fff8db;
+            --bg-white: #ffffff;
+            --brown-dark: #2b1407;
+            --text-muted: #6e5849;
+            --yellow-brand: #f5b82e;
+            --pink-plus: #c2185b;
+            --border-light: #e5dcc5;
+            --whatsapp-green: #25d366;
+            --danger-red: #b91c1c;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-sans); background: var(--bg-cream); color: var(--brown-dark); line-height: 1.55; padding-bottom: 84px; overflow-x: hidden; }
+        .top-brand-header { background: var(--bg-cream); text-align: center; padding: 28px 16px 20px; }
+        .brand-logo { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-serif); font-size: clamp(2.1rem, 5vw, 3.1rem); font-weight: 700; }
+        .croq-badge { background: var(--yellow-brand); color: var(--brown-dark); padding: 2px 14px; border-radius: 10px; transform: rotate(-2deg); display: inline-block; }
+        .brand-subtitle { margin-top: 8px; font-size: 0.92rem; font-weight: 500; }
+        .navbar { background: var(--bg-white); position: sticky; top: 0; z-index: 100; border-top: 1.5px solid var(--brown-dark); border-bottom: 1px solid var(--border-light); }
+        .nav-container { max-width: 1160px; margin: 0 auto; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .nav-icon-logo { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--brown-dark); display: flex; align-items: center; justify-content: center; color: var(--brown-dark); text-decoration: none; }
+        .nav-links { list-style: none; display: flex; gap: 26px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--brown-dark); font-size: 0.84rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.9px; padding: 6px 12px; border-radius: 999px; }
+        .nav-links a:hover, .nav-links a.active { background: var(--yellow-brand); color: var(--brown-dark); }
+        .cart-btn-pill { background: var(--bg-white); border: 1.5px solid var(--brown-dark); color: var(--brown-dark); padding: 8px 18px; border-radius: 50px; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 7px; }
+        .hero-section { position: relative; width: 100%; background: var(--bg-white); overflow: hidden; border-bottom: 1.5px solid var(--brown-dark); }
+        .hero-banner-svg { width: 100%; height: clamp(240px, 34vw, 410px); display: block; object-fit: cover; }
+        .products-section { padding: 42px 16px 28px; }
+        .container { max-width: 1160px; margin: 0 auto; }
+        .section-title { font-family: var(--font-serif); font-size: clamp(1.8rem, 3.5vw, 2.3rem); text-align: center; margin-bottom: 24px; }
+        .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+        .product-card { background: var(--bg-white); border-radius: 14px; padding: 13px; box-shadow: 0 4px 16px rgba(43, 20, 7, 0.06); border: 1px solid #f0e8d2; display: flex; flex-direction: column; }
+        .product-card.hidden-item { display: none; }
+        .product-img-wrapper { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; background: var(--bg-white); border: 1px solid #eee7d6; margin-bottom: 11px; }
+        .product-img-wrapper picture, .product-img-wrapper img { width: 100%; height: 100%; object-fit: cover; background: var(--bg-white); display: block; }
+        .flavor-badge { position: absolute; bottom: 8px; left: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.96); border: 1.5px solid var(--brown-dark); border-radius: 999px; padding: 4px 10px 4px 6px; font-size: 0.72rem; font-weight: 700; color: var(--brown-dark); box-shadow: 0 3px 10px rgba(43, 20, 7, 0.12); }
+        .flavor-badge svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .product-cat-tag { font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 2px; }
+        .product-title { font-family: var(--font-serif); font-size: 1.02rem; font-weight: 600; margin-bottom: 2px; }
+        .product-unit { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px; }
+        .product-bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .product-price { font-size: 0.92rem; font-weight: 700; }
+        .stepper { display: inline-flex; align-items: center; gap: 6px; }
+        .step-btn { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--brown-dark); background: var(--bg-white); color: var(--brown-dark); font-weight: 800; font-size: 0.95rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+        .step-btn.plus { background: var(--pink-plus); border-color: var(--pink-plus); color: #fff; }
+        .qty-val { min-width: 24px; text-align: center; font-weight: 800; font-size: 0.9rem; }
+        .supplements-box { margin-top: 34px; background: var(--bg-white); border-radius: 16px; padding: 20px 22px; border: 1px solid #f0e8d2; box-shadow: 0 4px 16px rgba(43, 20, 7, 0.05); }
+        .supplements-title { font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: 14px; }
+        .supplements-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .supplement-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--bg-cream); border: 1px solid var(--border-light); }
+        .supplement-name { font-weight: 700; font-size: 0.9rem; }
+        .supplement-price { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+        .bottom-gallery { text-align: center; padding: 24px 16px 36px; }
+        .sticky-bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--brown-dark); color: #fff; padding: 12px clamp(16px, 6%, 90px); display: flex; justify-content: space-between; align-items: center; z-index: 90; }
+        .view-cart-btn { background: var(--yellow-brand); color: var(--brown-dark); border: none; padding: 10px 24px; border-radius: 50px; font-weight: 700; cursor: pointer; }
+        .cart-overlay { position: fixed; inset: 0; background: rgba(43, 20, 7, 0.45); z-index: 998; opacity: 0; pointer-events: none; transition: 0.25s; }
+        .cart-overlay.open { opacity: 1; pointer-events: all; }
+        .cart-drawer { position: fixed; top: 0; right: -100%; width: 100%; max-width: 430px; height: 100dvh; background: #fff; z-index: 999; display: flex; flex-direction: column; transition: right 0.3s ease; box-shadow: -8px 0 24px rgba(0,0,0,0.18); }
+        .cart-drawer.open { right: 0; }
+        .cart-header { padding: 18px 20px; background: var(--bg-cream); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); }
+        .close-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; }
+        .cart-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+        .cart-line { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0e8d2; }
+        .cart-footer { padding: 16px 20px; background: var(--bg-cream); border-top: 1px solid var(--border-light); }
+        .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .mode-btn { padding: 9px 10px; border-radius: 10px; border: 1.5px solid var(--brown-dark); background: var(--bg-white); color: var(--brown-dark); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .mode-btn.active { background: var(--brown-dark); color: var(--yellow-brand); }
+        .pickup-notice { background: var(--bg-white); border: 1.5px dashed var(--brown-dark); border-radius: 10px; padding: 9px 12px; margin-bottom: 8px; font-size: 0.8rem; }
+        .cart-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.08rem; margin: 6px 0 10px; }
+        .customer-info input { width: 100%; padding: 10px; margin-bottom: 8px; border: 1.5px solid var(--border-light); border-radius: 8px; font-family: var(--font-sans); font-size: 0.85rem; background: #fff; }
+        .error-msg { color: var(--danger-red); font-size: 0.78rem; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
+        .checkout-link { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: var(--yellow-brand); color: var(--brown-dark); text-decoration: none; padding: 13px; border-radius: 50px; font-weight: 700; font-size: 0.9rem; }
+        .checkout-link:hover { background: var(--whatsapp-green); color: #fff; }
+        .fly-img { position: fixed; z-index: 2000; width: 64px; height: 64px; border-radius: 12px; object-fit: cover; border: 2px solid var(--yellow-brand); background: #fff; pointer-events: none; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease; box-shadow: 0 10px 24px rgba(43, 20, 7, 0.25); }
+        @media (max-width: 1024px) { .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .supplements-list { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+        @media (max-width: 480px) { .product-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <header class="top-brand-header">
+        <div class="brand-logo"><span class="croq-badge">Crock'</span><span>Pakom</span></div>
+        <p class="brand-subtitle">Livraison ou retrait à Maârif, Biranzarane — Marché des fleurs.</p>
+    </header>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#menu" class="nav-icon-logo" onclick="setSection('all')"><i class="fa-solid fa-cake-candles"></i></a>
+           
+            <button type="button" class="cart-btn-pill" onclick="toggleCart(true)">
+                <i class="fa-solid fa-bag-shopping"></i> Panier (<span id="nav-count">0</span>)
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero-section" aria-label="Bannière Crock'Pakom">
+        <svg class="hero-banner-svg" viewBox="0 0 1440 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crock'Pakom — Du croquant au cœur, du fondant à toute heure">
+            <rect width="1440" height="460" fill="#ffffff"/>
+            <rect x="28" y="24" width="1384" height="412" rx="28" fill="#fff8db" stroke="#2b1407" stroke-width="3"/>
+            <circle cx="150" cy="95" r="90" fill="#f5b82e" opacity="0.28"/>
+            <circle cx="1310" cy="370" r="110" fill="#f5b82e" opacity="0.25"/>
+            <g transform="translate(720, 195)">
+                <rect x="-255" y="-58" width="195" height="92" rx="18" fill="#f5b82e" stroke="#2b1407" stroke-width="3" transform="rotate(-3)"/>
+                <text x="-157" y="4" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="60" font-weight="700" fill="#2b1407">Crock'</text>
+                <text x="115" y="4" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="64" font-weight="700" fill="#2b1407">Pakom</text>
+            </g>
+            <text x="720" y="292" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="36" fill="#2b1407">« Du croquant au cœur, du fondant à toute heure. »</text>
+            <rect x="520" y="326" width="400" height="40" rx="20" fill="#2b1407"/>
+            <text x="720" y="352" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#fff8db">MAÂRIF • FAIT MAISON • WHATSAPP</text>
+        </svg>
+    </section>
+
+    <main id="menu" class="products-section">
+        <div class="container">
+            <h2 class="section-title" id="section-heading">Nos gourmandises</h2>
+            <div class="product-grid" id="product-grid">
+                <article class="product-card" data-type="sale" data-name="Croque-monsieur" data-unit="l'unité" data-price="25">
+                    <div class="product-img-wrapper"><picture><img src="groque monsieur.jpg" alt="Croque-monsieur"></picture></div>
+                    <span class="product-cat-tag">Salé</span><h3 class="product-title">Croque-monsieur</h3><p class="product-unit">l'unité</p>
+                    <div class="product-bottom"><span class="product-price">25 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sale" data-name="Pastel viande hachée et emmental" data-unit="la pièce" data-price="7">
+                    <div class="product-img-wrapper"><picture><img src="pastelle viande haché.jpg" alt="Pastel viande hachée et emmental"></picture></div>
+                    <span class="product-cat-tag">Salé</span><h3 class="product-title">Pastel viande hachée et emmental</h3><p class="product-unit">la pièce</p>
+                    <div class="product-bottom"><span class="product-price">7 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sale" data-name="Pastel poulet" data-unit="la pièce" data-price="5">
+                    <div class="product-img-wrapper"><picture><img src="pastel poulet.jpg" alt="Pastel poulet"></picture></div>
+                    <span class="product-cat-tag">Salé</span><h3 class="product-title">Pastel poulet</h3><p class="product-unit">la pièce</p>
+                    <div class="product-bottom"><span class="product-price">5 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sale" data-name="Pastel sardine" data-unit="la pièce" data-price="5">
+                    <div class="product-img-wrapper"><picture><img src="pastelle sardine.jpg" alt="Pastel sardine"></picture></div>
+                    <span class="product-cat-tag">Salé</span><h3 class="product-title">Pastel sardine</h3><p class="product-unit">la pièce</p>
+                    <div class="product-bottom"><span class="product-price">5 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sale" data-name="Mini pizza viande hachée" data-unit="la pièce" data-price="5">
+                    <div class="product-img-wrapper"><picture><img src="mini pizza.jpg" alt="Mini pizza viande hachée"></picture></div>
+                    <span class="product-cat-tag">Salé</span><h3 class="product-title">Mini pizza viande hachée</h3><p class="product-unit">la pièce</p>
+                    <div class="product-bottom"><span class="product-price">5 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sale" data-name="Burger bœuf" data-unit="l'unité" data-price="35">
+                    <div class="product-img-wrapper"><picture><img src="burger b.jpg" alt="Burger bœuf"></picture></div>
+                    <span class="product-cat-tag">Salé</span><h3 class="product-title">Burger bœuf</h3><p class="product-unit">l'unité</p>
+                    <div class="product-bottom"><span class="product-price">35 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sale" data-name="Burger poulet" data-unit="l'unité" data-price="30">
+                    <div class="product-img-wrapper"><picture><img src="bb.jpg" alt="Burger poulet"></picture></div>
+                    <span class="product-cat-tag">Salé</span><h3 class="product-title">Burger poulet</h3><p class="product-unit">l'unité</p>
+                    <div class="product-bottom"><span class="product-price">30 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sucre" data-name="Gâteau banane" data-unit="la pièce" data-price="1">
+                    <div class="product-img-wrapper"><picture><img src="gateau banene.jpg" alt="Gâteau banane"></picture></div>
+                    <span class="product-cat-tag">Crock'Sucré</span><h3 class="product-title">Gâteau banane</h3><p class="product-unit">la pièce</p>
+                    <div class="product-bottom"><span class="product-price">1 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sucre" data-name="Gâteau farine" data-unit="la pièce" data-price="1">
+                    <div class="product-img-wrapper"><picture><img src="farine.jpg" alt="Gâteau farine"></picture></div>
+                    <span class="product-cat-tag">Crock'Sucré</span><h3 class="product-title">Gâteau farine</h3><p class="product-unit">la pièce</p>
+                    <div class="product-bottom"><span class="product-price">1 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sucre" data-name="Gâteau bédoum" data-unit="la pièce" data-price="2">
+                    <div class="product-img-wrapper"><picture><img src="bedoume.jpg" alt="Gâteau bédoum"></picture></div>
+                    <span class="product-cat-tag">Crock'Sucré</span><h3 class="product-title">Gâteau bédoum</h3><p class="product-unit">la pièce</p>
+                    <div class="product-bottom"><span class="product-price">2 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sucre" data-name="Mini cake" data-unit="la pièce" data-price="10">
+                    <div class="product-img-wrapper"><picture><img src="mini cake.jpg" alt="Mini cake"></picture></div>
+                    <span class="product-cat-tag">Crock'Sucré</span><h3 class="product-title">Mini cake</h3><p class="product-unit">la pièce</p>
+                    <div class="product-bottom"><span class="product-price">10 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sucre" data-name="Cake grand" data-unit="l'unité" data-price="30">
+                    <div class="product-img-wrapper"><picture><img src="cake grand.jpg" alt="Cake grand"></picture></div>
+                    <span class="product-cat-tag">Crock'Sucré</span><h3 class="product-title">Cake grand</h3><p class="product-unit">l'unité</p>
+                    <div class="product-bottom"><span class="product-price">30 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+
+                <article class="product-card" data-type="sucre" data-name="jus de bissap" data-unit="l'unité" data-price="10">
+    <div class="product-img-wrapper">
+        <picture><img src="ll.jpeg" alt="jus de bissap"></picture>
+    </div>
+    <span class="product-cat-tag">boisson</span>
+    <h3 class="product-title">Jus de bissap</h3>
+    <p class="product-unit">l'unité</p>
+    <div class="product-bottom">
+        <span class="product-price">10 DH</span>
+        <div class="stepper">
+            <button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button>
+            <span class="qty-val">0</span>
+            <button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button>
+        </div>
+    </div>
+</article>
+
+                <article class="product-card" data-type="sucre" data-name="Crêpes vanille" data-unit="10 crêpes" data-price="30">
+                    <div class="product-img-wrapper"><picture><img src="crepe vanille.jpg" alt="Crêpes vanille"></picture></div>
+                    <span class="product-cat-tag">Crock'Sucré</span><h3 class="product-title">Crêpes vanille</h3><p class="product-unit">10 crêpes</p>
+                    <div class="product-bottom"><span class="product-price">30 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sucre" data-name="Crêpes orange" data-unit="10 crêpes" data-price="30">
+                    <div class="product-img-wrapper"><picture><img src="crepe orage.jpg" alt="Crêpes orange"></picture></div>
+                    <span class="product-cat-tag">Crock'Sucré</span><h3 class="product-title">Crêpes orange</h3><p class="product-unit">10 crêpes</p>
+                    <div class="product-bottom"><span class="product-price">30 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sucre" data-name="Crêpes Nutella" data-unit="8 crêpes" data-price="50">
+                    <div class="product-img-wrapper"><picture><img src="crepe nutella.jpg" alt="Crêpes Nutella"></picture></div>
+                    <span class="product-cat-tag">Crock'Sucré</span><h3 class="product-title">Crêpes Nutella</h3><p class="product-unit">8 crêpes</p>
+                    <div class="product-bottom"><span class="product-price">50 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sucre" data-name="Crêpes confiture" data-unit="8 crêpes" data-price="50">
+                    <div class="product-img-wrapper"><picture><img src="crepe confiture.jpg" alt="Crêpes confiture"></picture></div>
+                    <span class="product-cat-tag">Crock'Sucré</span><h3 class="product-title">Crêpes confiture</h3><p class="product-unit">8 crêpes</p>
+                    <div class="product-bottom"><span class="product-price">50 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sucre" data-name="Crêpes caramel beurre salé" data-unit="8 crêpes" data-price="50">
+                    <div class="product-img-wrapper"><picture><img src="beurre salé.jpg" alt="Crêpes caramel beurre salé"></picture></div>
+                    <span class="product-cat-tag">Crock'Sucré</span><h3 class="product-title">Crêpes caramel beurre salé</h3><p class="product-unit">8 crêpes</p>
+                    <div class="product-bottom"><span class="product-price">50 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sale" data-name="Crêpes jambon et fromage" data-unit="5 crêpes" data-price="50">
+                    <div class="product-img-wrapper"><picture><img src="crepe jambo.jpg" alt="Crêpes jambon et fromage"></picture></div>
+                    <span class="product-cat-tag">Salé</span><h3 class="product-title">Crêpes jambon et fromage</h3><p class="product-unit">5 crêpes</p>
+                    <div class="product-bottom"><span class="product-price">50 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sale" data-name="Crêpes viande hachée et fromage" data-unit="5 crêpes" data-price="60">
+                    <div class="product-img-wrapper"><picture><img src="crepe viande haché.jpg" alt="Crêpes viande hachée et fromage"></picture></div>
+                    <span class="product-cat-tag">Salé</span><h3 class="product-title">Crêpes viande hachée et fromage</h3><p class="product-unit">5 crêpes</p>
+                    <div class="product-bottom"><span class="product-price">60 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sale" data-name="Crêpes poulet et fromage" data-unit="5 crêpes" data-price="50">
+                    <div class="product-img-wrapper"><picture><img src="crepe poulet.jpg" alt="Crêpes poulet et fromage"></picture></div>
+                    <span class="product-cat-tag">Salé</span><h3 class="product-title">Crêpes poulet et fromage</h3><p class="product-unit">5 crêpes</p>
+                    <div class="product-bottom"><span class="product-price">50 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sucre" data-name="Croquettes orange" data-unit="à partir de" data-price="20">
+                    <div class="product-img-wrapper">
+                        <picture><img src="croquette.jpg" alt="Croquettes orange"></picture>
+                        <span class="flavor-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ff8c1a" stroke="#2b1407" stroke-width="1.5"/><circle cx="12" cy="12" r="7" fill="#ffd28a"/><path d="M12 5v14M5 12h14M7 7l10 10M17 7L7 17" stroke="#ff8c1a" stroke-width="1.3"/></svg>Orange</span>
+                    </div>
+                    <span class="product-cat-tag">Crock'Sucré</span><h3 class="product-title">Croquettes orange</h3><p class="product-unit">à partir de</p>
+                    <div class="product-bottom"><span class="product-price">À partir de 20 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sucre" data-name="Croquettes citron" data-unit="à partir de" data-price="20">
+                    <div class="product-img-wrapper">
+                        <picture><img src="croquette.jpg" alt="Croquettes citron"></picture>
+                        <span class="flavor-badge"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="7.5" fill="#ffe44d" stroke="#2b1407" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="7" ry="5" fill="#fff9c4"/><path d="M12 7v10M6 12h12" stroke="#e6c300" stroke-width="1.3"/></svg>Citron</span>
+                    </div>
+                    <span class="product-cat-tag">Crock'Sucré</span><h3 class="product-title">Croquettes citron</h3><p class="product-unit">à partir de</p>
+                    <div class="product-bottom"><span class="product-price">À partir de 20 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sucre" data-name="Croquettes caramel" data-unit="à partir de" data-price="20">
+                    <div class="product-img-wrapper">
+                        <picture><img src="croquette.jpg" alt="Croquettes caramel"></picture>
+                        <span class="flavor-badge"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="#c67c32" stroke="#2b1407" stroke-width="1.5"/><path d="M7 9h10M12 7v10" stroke="#f5b82e" stroke-width="1.8" stroke-linecap="round"/></svg>Caramel</span>
+                    </div>
+                    <span class="product-cat-tag">Crock'Sucré</span><h3 class="product-title">Croquettes caramel</h3><p class="product-unit">à partir de</p>
+                    <div class="product-bottom"><span class="product-price">À partir de 20 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+                <article class="product-card" data-type="sucre" data-name="Croquettes vanille" data-unit="à partir de" data-price="20">
+                    <div class="product-img-wrapper">
+                        <picture><img src="croquette.jpg" alt="Croquettes vanille"></picture>
+                        <span class="flavor-badge"><svg viewBox="0 0 24 24"><path d="M5 18C9 15 15 9 19 5" stroke="#2b1407" stroke-width="3.6" stroke-linecap="round"/><circle cx="15" cy="9" r="1.3" fill="#fff8db"/><circle cx="11" cy="13" r="1.3" fill="#fff8db"/></svg>Vanille</span>
+                    </div>
+                    <span class="product-cat-tag">Crock'Sucré</span><h3 class="product-title">Croquettes vanille</h3><p class="product-unit">à partir de</p>
+                    <div class="product-bottom"><span class="product-price">À partir de 20 DH</span><div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div></div>
+                </article>
+            </div>
+
+            <section class="supplements-box" aria-label="Suppléments">
+                <h3 class="supplements-title">Suppléments</h3>
+                <div class="supplements-list">
+                    <div class="supplement-row" data-name="Supplément Nutella" data-unit="supplément" data-price="10">
+                        <div><div class="supplement-name">Supplément Nutella</div><div class="supplement-price">10 DH</div></div>
+                        <div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div>
+                    </div>
+                    <div class="supplement-row" data-name="Supplément confiture" data-unit="supplément" data-price="10">
+                        <div><div class="supplement-name">Supplément confiture</div><div class="supplement-price">10 DH</div></div>
+                        <div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div>
+                    </div>
+                    <div class="supplement-row" data-name="Supplément Oreo" data-unit="supplément" data-price="10">
+                        <div><div class="supplement-name">Supplément Oreo</div><div class="supplement-price">10 DH</div></div>
+                        <div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div>
+                    </div>
+
+                     <div class="supplement-row" data-name="Supplément  data-unit="supplément" data-price="10">
+                        <div><div class="supplement-name">Supplément caramel</div><div class="supplement-price">10 DH</div></div>
+                        <div class="stepper"><button type="button" class="step-btn" onclick="changeItem(this,-1)">-</button><span class="qty-val">0</span><button type="button" class="step-btn plus" onclick="changeItem(this,1)">+</button></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <section class="bottom-gallery">
+        <p style="font-size:0.84rem; color:var(--text-muted);">Retrait : Maârif, Biranzarane — Marché des fleurs • WhatsApp +212 718-851625</p>
+    </section>
+
+    <div class="sticky-bottom-bar">
+        <span id="bottom-summary">0 article • 0 DH</span>
+        <button type="button" class="view-cart-btn" id="cart-target-btn" onclick="toggleCart(true)">Voir le panier</button>
+    </div>
+
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart(false)"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Votre Panier</h3>
+            <button type="button" class="close-btn" onclick="toggleCart(false)"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cart-lines"><p style="color:#6e5849;">Votre panier est vide.</p></div>
+        <div class="cart-footer">
+            <div class="mode-switch">
+                <button type="button" class="mode-btn" id="mode-retrait" onclick="setOrderMode('retrait')"><i class="fa-solid fa-store"></i> Retrait</button>
+                <button type="button" class="mode-btn active" id="mode-livraison" onclick="setOrderMode('livraison')"><i class="fa-solid fa-motorcycle"></i> Livraison</button>
+            </div>
+            <div class="pickup-notice" id="pickup-notice" style="display:none;">
+                <strong>Retrait confirmé :</strong> Maârif, Biranzarane — Marché des fleurs (aucune adresse requise).
+            </div>
+            <div class="customer-info">
+                <input type="text" id="c-name" placeholder="Votre nom complet *">
+                <input type="tel" id="c-phone" placeholder="Numéro de téléphone (ex: 06...) *">
+                <input type="text" id="c-addr" placeholder="Adresse complète de livraison *">
+            </div>
+            <div class="cart-total"><span>Total</span><span id="cart-total">0 DH</span></div>
+            <div class="error-msg" id="cart-error"></div>
+            <a class="checkout-link" id="wa-link" target="_blank" rel="noopener" href="https://wa.me/212718851625" onclick="return handleCheckout(event)">
+                Valider la commande <i class="fa-brands fa-whatsapp"></i>
+            </a>
+        </div>
+    </aside>
+
+    <script>
+        const PICKUP_PLACE = "Maârif, Biranzarane — Marché des fleurs";
+        const WA_NUMBER = "212718851625";
+        const cart = {};
+        let currentView = "all";
+        let orderMode = "livraison";
+
+        function setSection(type) {
+            currentView = type;
+            document.querySelectorAll("#product-grid .product-card").forEach(card => {
+                card.classList.toggle("hidden-item", type !== "all" && card.dataset.type !== type);
+            });
+            document.getElementById("nav-sale").classList.toggle("active", type === "sale");
+            document.getElementById("nav-sucre").classList.toggle("active", type === "sucre");
+            const titles = { all: "Nos gourmandises", sale: "Salé", sucre: "Crock'Sucré" };
+            document.getElementById("section-heading").textContent = titles[type] || "Nos gourmandises";
+        }
+
+        function setOrderMode(mode) {
+            orderMode = mode;
+            const isPickup = mode === "retrait";
+            document.getElementById("mode-retrait").classList.toggle("active", isPickup);
+            document.getElementById("mode-livraison").classList.toggle("active", !isPickup);
+            document.getElementById("pickup-notice").style.display = isPickup ? "block" : "none";
+            const addrInput = document.getElementById("c-addr");
+            addrInput.style.display = isPickup ? "none" : "block";
+            if (isPickup) addrInput.value = "";
+            document.getElementById("cart-error").textContent = "";
+            renderCart();
+        }
+
+        function flyToCart(sourceEl, imgSrc) {
+            if (!imgSrc) return;
+            const rect = sourceEl.getBoundingClientRect();
+            const target = document.getElementById("cart-target-btn").getBoundingClientRect();
+            const flyer = document.createElement("img");
+            flyer.src = imgSrc;
+            flyer.className = "fly-img";
+            flyer.style.left = rect.left + "px";
+            flyer.style.top = rect.top + "px";
+            document.body.appendChild(flyer);
+            requestAnimationFrame(() => {
+                const dx = (target.left + target.width / 2) - (rect.left + rect.width / 2);
+                const dy = (target.top + target.height / 2) - (rect.top + rect.height / 2);
+                flyer.style.transform = `translate(${dx}px, ${dy}px) scale(0.25)`;
+                flyer.style.opacity = "0.2";
+            });
+            setTimeout(() => flyer.remove(), 600);
+        }
+
+        function changeItem(btn, delta) {
+            const box = btn.closest("[data-name]");
+            const name = box.dataset.name;
+            const unit = box.dataset.unit || "unité";
+            const price = Number(box.dataset.price);
+            const current = cart[name]?.qty || 0;
+            const next = Math.max(0, current + delta);
+            if (next === 0) delete cart[name];
+            else cart[name] = { name, unit, price, qty: next };
+
+            box.querySelector(".qty-val").textContent = next;
+            if (delta > 0) {
+                const img = box.querySelector("img");
+                flyToCart(img || btn, img ? img.getAttribute("src") : "");
+            }
+            document.getElementById("cart-error").textContent = "";
+            renderCart();
+        }
+
+        function buildInvoiceText() {
+            const items = Object.values(cart);
+            const total = items.reduce((s, i) => s + i.qty * i.price, 0);
+            const name = document.getElementById("c-name").value.trim();
+            const phone = document.getElementById("c-phone").value.trim();
+            const addr = document.getElementById("c-addr").value.trim();
+            const now = new Date();
+            const ref = `CP-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,"0")}${String(now.getDate()).padStart(2,"0")}-${String(now.getHours()).padStart(2,"0")}${String(now.getMinutes()).padStart(2,"0")}`;
+
+            const lines = [
+                "FACTURE DETAILLEE — CROCK'PAKOM",
+                `Reference : ${ref}`,
+                `Client : ${name}`,
+                `Telephone : ${phone}`,
+                orderMode === "retrait"
+                    ? `Mode : Retrait sur place (${PICKUP_PLACE})`
+                    : `Mode : Livraison — Adresse : ${addr}`,
+                "--------------------------------",
+                ...items.map((i, idx) => `${idx + 1}. ${i.name} (${i.unit}) | ${i.qty} x ${i.price} DH = ${i.qty * i.price} DH`),
+                "--------------------------------",
+                `TOTAL A PAYER : ${total} DH`
+            ];
+            return lines.join("\n");
+        }
+
+        function renderCart() {
+            const items = Object.values(cart);
+            const count = items.reduce((s, i) => s + i.qty, 0);
+            const total = items.reduce((s, i) => s + i.qty * i.price, 0);
+            document.getElementById("nav-count").textContent = count;
+            document.getElementById("bottom-summary").textContent = `${count} article${count > 1 ? "s" : ""} • ${total} DH`;
+            document.getElementById("cart-total").textContent = `${total} DH`;
+
+            const container = document.getElementById("cart-lines");
+            container.innerHTML = items.length
+                ? items.map(i => `<div class="cart-line"><div><strong>${i.name}</strong><br><small>${i.qty} × ${i.price} DH (${i.unit})</small></div><strong>${i.qty * i.price} DH</strong></div>`).join("")
+                : `<p style="color:#6e5849;">Votre panier est vide.</p>`;
+
+            document.getElementById("wa-link").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(buildInvoiceText())}`;
+        }
+
+        function handleCheckout(e) {
+            const items = Object.values(cart);
+            const name = document.getElementById("c-name").value.trim();
+            const phone = document.getElementById("c-phone").value.trim();
+            const addr = document.getElementById("c-addr").value.trim();
+            const err = document.getElementById("cart-error");
+
+            if (!items.length) {
+                e.preventDefault();
+                err.textContent = "Ajoutez au moins un article avant de valider.";
+                return false;
+            }
+            if (!name || !phone) {
+                e.preventDefault();
+                err.textContent = "Renseignez votre nom complet et votre téléphone.";
+                return false;
+            }
+            if (orderMode === "livraison" && !addr) {
+                e.preventDefault();
+                err.textContent = "En livraison, l'adresse complète est obligatoire.";
+                return false;
+            }
+            err.textContent = "";
+            renderCart();
+            return true;
+        }
+
+        function toggleCart(open) {
+            renderCart();
+            document.getElementById("cart-drawer").classList.toggle("open", open);
+            document.getElementById("cart-overlay").classList.toggle("open", open);
+        }
+
+        ["c-name", "c-phone", "c-addr"].forEach(id => document.getElementById(id).addEventListener("input", () => {
+            document.getElementById("cart-error").textContent = "";
+            renderCart();
+        }));
+    </script>
+</body>
+</html>

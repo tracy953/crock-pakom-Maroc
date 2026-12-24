@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crock'Sucré – Crock'Pakom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-cream: #fff8db;
+            --bg-white: #ffffff;
+            --brown-dark: #2b1407;
+            --text-muted: #6e5849;
+            --yellow-brand: #f5b82e;
+            --border-light: #e5dcc5;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-sans); background: var(--bg-cream); color: var(--brown-dark); padding: 28px 16px 60px; }
+        .wrap { max-width: 860px; margin: 0 auto; }
+        .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+        .logo { font-family: var(--font-serif); font-size: 2rem; font-weight: 700; text-decoration: none; color: var(--brown-dark); }
+        .badge { background: var(--yellow-brand); padding: 2px 12px; border-radius: 8px; }
+        .nav { display: flex; gap: 16px; }
+        .nav a { text-decoration: none; color: var(--brown-dark); font-weight: 800; font-size: 0.85rem; text-transform: uppercase; }
+        .card { background: var(--bg-white); border-radius: 18px; padding: 24px; border: 1px solid var(--border-light); box-shadow: 0 6px 20px rgba(43, 20, 7, 0.06); }
+        h1 { font-family: var(--font-serif); font-size: 2rem; margin-bottom: 16px; }
+        ul { list-style: none; }
+        li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f2ead7; font-size: 0.95rem; }
+        li:last-child { border-bottom: none; }
+        .meta { color: var(--text-muted); font-size: 0.82rem; }
+        .price { font-weight: 700; white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="top">
+            <a class="logo" href="index.html"><span class="badge">Crock'</span>Sucré</a>
+            <div class="nav">
+                <a href="index.html">Accueil</a>
+                <a href="crock-sale.html">Salé</a>
+            </div>
+        </div>
+        <div class="card">
+            <h1>Liste de tout le sucré</h1>
+            <ul>
+                <li><div><strong>Gâteau banane</strong> <span class="meta">• la pièce</span></div><span class="price">1 DH</span></li>
+                <li><div><strong>Gâteau farine</strong> <span class="meta">• la pièce</span></div><span class="price">1 DH</span></li>
+                <li><div><strong>Gâteau bédoum</strong> <span class="meta">• la pièce</span></div><span class="price">2 DH</span></li>
+                <li><div><strong>Mini cake</strong> <span class="meta">• la pièce</span></div><span class="price">10 DH</span></li>
+                <li><div><strong>Cake grand</strong> <span class="meta">• l'unité</span></div><span class="price">30 DH</span></li>
+                <li><div><strong>Crêpes vanille</strong> <span class="meta">• 10 crêpes</span></div><span class="price">30 DH</span></li>
+                <li><div><strong>Crêpes orange</strong> <span class="meta">• 10 crêpes</span></div><span class="price">30 DH</span></li>
+                <li><div><strong>Crêpes Nutella</strong> <span class="meta">• 8 crêpes</span></div><span class="price">50 DH</span></li>
+                <li><div><strong>Crêpes confiture</strong> <span class="meta">• 8 crêpes</span></div><span class="price">50 DH</span></li>
+                <li><div><strong>Crêpes caramel beurre salé</strong> <span class="meta">• 8 crêpes</span></div><span class="price">50 DH</span></li>
+                <li><div><strong>Croquettes orange</strong> <span class="meta">• à partir de</span></div><span class="price">20 DH</span></li>
+                <li><div><strong>Croquettes citron</strong> <span class="meta">• à partir de</span></div><span class="price">20 DH</span></li>
+                <li><div><strong>Croquettes caramel</strong> <span class="meta">• à partir de</span></div><span class="price">20 DH</span></li>
+                <li><div><strong>Croquettes vanille</strong> <span class="meta">• à partir de</span></div><span class="price">20 DH</span></li>
+                <li><div><strong>Supplément Nutella</strong></div><span class="price">10 DH</span></li>
+                <li><div><strong>Supplément confiture</strong></div><span class="price">10 DH</span></li>
+                <li><div><strong>Supplément Oreo</strong></div><span class="price">10 DH</span></li>
+                <li><div><strong>Supplément caramel</strong></div><span class="price">10 DH</span></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
